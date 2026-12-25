@@ -23,3 +23,12 @@ All page links are relative, so the site works in a repository subdirectory on G
 
 ## Version 1.1
 Added the Experience page immediately after Rooms in the menu, added a homepage link and updated navigation across all pages. Local experience descriptions reference West Bengal Tourism and Visva-Bharati. Booking flow is unchanged.
+
+## Version 1.2
+Updated property facilities to three guest rooms, three attached bathrooms and one kitchen and dining area, consistently on Home, Rooms and Book Now. The booking flow and configuration are unchanged.
+
+## Version 1.3
+Replaced the six Experience card illustrations with local, licensed destination photographs. Images are bundled in assets/experience/ and attributed on the page. Existing property details and booking settings are unchanged.
+
+## Version 1.4
+Added a private admin dashboard at admin.html, Supabase-managed nightly rates and gallery uploads. The one-time setup is in the separate setup folder. No admin credentials are bundled. Existing booking enquiries and Experience photographs remain unchanged.
