@@ -1,6 +1,4 @@
-// This file is public. Only add the project's publishable (sb_publishable_...)
-// or legacy anon key. NEVER place service_role, secret keys, passwords or tokens here.
 window.MITA_CLOUD = {
-  url: "",
-  publishableKey: ""
+  url: "https://mjiocsjxyzemyeqrhtpd.supabase.co",
+  publishableKey: "sb_publishable_WFaH_-ZFzqRdVr6uMsOQ2g_ZSb_Ppb2"
 };
