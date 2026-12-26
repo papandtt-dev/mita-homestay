@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fcf8ef">
 <title>Admin | Mita Homestay</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css">
-<script defer src="vendor/supabase-2.121.0.js"></script><script defer src="cloud-config.js"></script><script defer src="cloud.js"></script><script defer src="admin.js"></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css?v=15">
+<script defer src="vendor/supabase-2.121.0.js"></script><script defer src="cloud-config.js"></script><script defer src="cloud.js"></script><script defer src="festival.js?v=15"></script><script defer src="admin.js?v=15"></script>
 </head>
 <body class="admin-page">
 <header class="admin-header"><div class="admin-wrap admin-top"><a href="index.html" class="brand"><span class="brand-icon" aria-hidden="true">✳</span><span><span class="brand-name">mita<span class="brand-dot">.</span></span><small>HOMESTAY · SANTINIKETAN</small></span></a><a href="index.html" class="text-link">View website ↗</a></div></header>
@@ -21,9 +21,31 @@
 </section>
 <section id="admin-dashboard" hidden>
 <div class="admin-title"><div><span class="eyebrow">MITA HOMESTAY</span><h1>Admin dashboard</h1><p id="signed-in-as"></p></div><button type="button" id="signout" class="btn secondary">Sign out</button></div>
-<nav class="admin-tabs" aria-label="Dashboard sections"><a href="#rate-management">Room rates</a><a href="#gallery-management">Gallery</a></nav>
-<section class="admin-panel" id="rate-management"><div class="admin-panel-heading"><div><h2>Room rates</h2><p>Set the nightly rate in Indian rupees. Leave blank to show “Enquire for rates”.</p></div><a href="rooms.html" class="text-link" target="_blank" rel="noopener">View rooms ↗</a></div>
-<div id="rate-list"><p>Loading rates…</p></div><p class="admin-note">Changes are published to Home and Rooms. Rates are indicative; reservations still require confirmation.</p>
+<nav class="admin-tabs" aria-label="Dashboard sections"><a href="#rate-management">Room rates</a><a href="#festival-management">Festival pricing</a><a href="#gallery-management">Gallery</a></nav>
+<section class="admin-panel" id="rate-management"><div class="admin-panel-heading"><div><h2>Room rates</h2><p>Set your normal nightly rates in Indian rupees. Leave blank to show “Enquire for rates”. Festival schedules temporarily override these rates.</p></div><a href="rooms.html" class="text-link" target="_blank" rel="noopener">View rooms ↗</a></div>
+<div id="rate-list"><p>Loading rates…</p></div><p class="admin-note">Normal rates resume automatically when a festival schedule ends. Rates are indicative; reservations still require confirmation.</p>
+</section>
+<section class="admin-panel" id="festival-management">
+<div class="admin-panel-heading"><div><h2>Festival pricing &amp; calendar</h2><p>Set special nightly rates in advance. They become active on your chosen dates in Indian Standard Time.</p></div></div>
+<div id="festival-status" class="festival-status" role="status" aria-live="polite">Loading festival schedules…</div>
+<div class="festival-reminders" id="festival-reminders" hidden></div>
+<div class="festival-calendar-head"><label for="festival-month">Calendar month</label><input id="festival-month" type="month"><button id="festival-full-month" class="btn secondary" type="button">Use whole month</button></div>
+<div id="festival-calendar" class="festival-calendar" aria-label="Festival pricing calendar"></div>
+<p class="admin-note">Choose a full month or enter your own festival dates. Festival dates are not preloaded; add the dates you want to use.</p>
+<form id="festival-form" class="festival-form">
+<h3 id="festival-form-heading">Schedule festival rates</h3>
+<div class="festival-form-grid">
+<div class="festival-wide"><label for="festival-name">Festival / occasion</label><input id="festival-name" maxlength="100" required placeholder="e.g. Durga Puja or Poush Mela"></div>
+<div><label for="festival-start">Start date</label><input id="festival-start" type="date" required></div>
+<div><label for="festival-end">End date (inclusive)</label><input id="festival-end" type="date" required></div>
+<div class="festival-wide"><label for="festival-reminder-days">Dashboard reminder (days before start)</label><input id="festival-reminder-days" type="number" min="0" max="365" step="1" value="30" required></div>
+<div><label for="festival-room1">Room 1 (₹/night)</label><input id="festival-room1" type="number" min="1" max="999999" step="0.01" placeholder="Keep normal rate"></div>
+<div><label for="festival-room2">Room 2 (₹/night)</label><input id="festival-room2" type="number" min="1" max="999999" step="0.01" placeholder="Keep normal rate"></div>
+<div><label for="festival-room3">Room 3 (₹/night)</label><input id="festival-room3" type="number" min="1" max="999999" step="0.01" placeholder="Keep normal rate"></div>
+<div><label for="festival-entire">Entire property (₹/night)</label><input id="festival-entire" type="number" min="1" max="999999" step="0.01" placeholder="Keep normal rate"></div>
+</div><p class="admin-note">Leave any rate blank to keep the normal rate. Reminders appear here when you open the dashboard; they are not email or phone notifications.</p>
+<div class="festival-actions"><button class="btn" id="festival-save" type="submit" disabled>Save schedule</button><button class="btn secondary" id="festival-cancel" type="button" hidden>Cancel editing</button></div>
+</form><h3 class="admin-gallery-title">Saved festival schedules</h3><div id="festival-list"></div>
 </section>
 <section class="admin-panel" id="gallery-management"><div class="admin-panel-heading"><div><h2>Gallery photos</h2><p>Upload photographs of your property and publish them to the Gallery page.</p></div><a class="text-link" href="gallery.html" target="_blank" rel="noopener">View gallery ↗</a></div>
 <form id="photo-form" class="photo-upload"><div><label for="photo-file">Photo (JPG, PNG or WebP, up to 6 MB)</label><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" required></div><div><label for="photo-title">Photo title</label><input id="photo-title" type="text" required maxlength="100" placeholder="e.g. The verandah"></div><div class="full"><label for="photo-caption">Caption (optional)</label><textarea id="photo-caption" maxlength="280" rows="3" placeholder="Describe this space"></textarea></div><div class="full"><img id="upload-preview" hidden alt="Selected photo preview"><button type="submit" class="btn" id="upload-button">Upload &amp; publish photo</button></div></form>

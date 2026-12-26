@@ -9,11 +9,14 @@
   if (!db) return; // Existing site still displays enquiry rates and placeholders.
   async function loadRates() {
     if (!rateEls.length) return;
-    const { data, error } = await db.from('mita_rates').select('stay_key,nightly_rate');
-    if (error) throw error;
-    const byKey = Object.fromEntries(data.map(r => [r.stay_key,r.nightly_rate]));
-    for (const el of rateEls) {
-      el.textContent = cloud.rateLabel(byKey[el.dataset.mitaRate]);
+    let {data,error}=await db.rpc('mita_current_rates');
+    // Existing V1.4 setup can continue to display normal rates until migration runs.
+    if(error && ['PGRST202','42883'].includes(error.code)) ({data,error}=await db.from('mita_rates').select('stay_key,nightly_rate'));
+    if(error)throw error;
+    const byKey=Object.fromEntries((data||[]).map(r=>[r.stay_key,r]));
+    for(const el of rateEls){
+      const row=byKey[el.dataset.mitaRate];
+      el.textContent=cloud.rateLabel(row?.nightly_rate)+(row?.festival_name?' · '+row.festival_name:'');
     }
   }
   async function loadGallery() {
@@ -37,6 +40,11 @@
       gallery.replaceChildren(fragment);
       const caption=document.querySelector('#gallery-status');if(caption)caption.textContent='Photographs from Mita Homestay.';
     }
+  }
+  if(rateEls.length){
+    const refresh=()=>loadRates().catch(e=>{console.warn('Mita rates unavailable:',e.message);for(const el of rateEls)el.textContent='Enquire for rates';});
+    setInterval(()=>{if(!document.hidden)refresh();},60000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
   }
   await Promise.allSettled([loadRates(),loadGallery()].map(p=>p.catch(e=>console.warn('Mita cloud content unavailable:',e.message))));
 })();
