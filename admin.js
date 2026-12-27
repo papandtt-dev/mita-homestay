@@ -10,7 +10,8 @@
  const loginBtn=$('login-button'), signout=$('signout');
  let authorized=false, busy=false, previewUrl=null;
  const festival=window.MitaFestival?.init(db,cloud,()=>authorized);
- function showLogin(){authorized=false;festival?.reset();dashboard.hidden=true;login.hidden=false;$('admin-password').value='';$('signed-in-as').textContent='';$('rate-list').replaceChildren();$('admin-photos').replaceChildren();}
+ const reviews=window.MitaReviews?.init(db,()=>authorized);
+ function showLogin(){authorized=false;festival?.reset();reviews?.reset();dashboard.hidden=true;login.hidden=false;$('admin-password').value='';$('signed-in-as').textContent='';$('rate-list').replaceChildren();$('admin-photos').replaceChildren();}
  function assertAdmin(){if(!authorized)throw new Error('Sign in with your authorized admin account.');}
  if(!db){loginBtn.disabled=true;notify('Admin setup required. Connect the Supabase project in cloud-config.js and run the setup instructions first.',true);return;}
  async function authorizeUser(user) {
@@ -23,7 +24,7 @@
   authorized=await authorizeUser(user);
   if(!authorized){await db.auth.signOut();showLogin();notify('This account does not have Mita administrator access.',true);return;}
   login.hidden=true;dashboard.hidden=false;$('signed-in-as').textContent='Signed in as '+(user.email || 'administrator');clear();
-  await Promise.allSettled([loadRates(),loadPhotos(),festival?.load() || Promise.resolve()].map(p=>p.catch(e=>notify('Unable to load dashboard: '+e.message,true))));
+  await Promise.allSettled([loadRates(),loadPhotos(),festival?.load() || Promise.resolve(),reviews?.load() || Promise.resolve()].map(p=>p.catch(e=>notify('Unable to load dashboard: '+e.message,true))));
  }
  $('login-form').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;busy=true;loginBtn.disabled=true;clear();

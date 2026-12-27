@@ -1,0 +1,30 @@
+/* Property facts: matches the supplied charcoal reference. */
+.quick-info.mita-feature-strip{width:min(1440px,calc(100% - 32px));margin:24px auto;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:34px 20px 31px;border:1px solid #4a4947;border-radius:22px;background:#1b1b1b;color:#f2f2f2}
+.quick-info.mita-feature-strip div{border:0;padding:0 6px;font:400 clamp(.84rem,2.1vw,1.55rem)/1.65 system-ui,sans-serif;color:#eee;text-align:center}
+.quick-info.mita-feature-strip b{display:block;margin:0 0 24px;color:#c16d51;font:600 clamp(1.5rem,3.3vw,2.65rem)/1.1 system-ui,sans-serif}
+.mita-reviews{background:#f4eee3;border-top:1px solid var(--line)}
+.mita-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
+.mita-review-card{background:var(--paper,#fcf8ef);border:1px solid var(--line,#d5cbbc);padding:24px;min-width:0;overflow-wrap:anywhere}
+.mita-review-card h3{font-size:1.2rem;margin:10px 0 6px}
+.mita-review-card blockquote{margin:16px 0;white-space:pre-wrap;line-height:1.65}
+.mita-review-rating{font-weight:650;color:var(--rust,#9d5038)}
+.mita-review-note{font-size:.85rem;color:var(--muted,#69685d)}
+.mita-review-form-panel{margin-top:32px;background:var(--paper,#fcf8ef);border:1px solid var(--line);padding:20px}
+.mita-review-form-panel summary{cursor:pointer;color:var(--rust);font-weight:650}
+.mita-review-form{margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mita-review-form label{display:block;font-weight:600;margin-bottom:7px}
+.mita-review-form input:not([type=checkbox]),.mita-review-form select,.mita-review-form textarea,.review-toolbar select{display:block;width:100%;box-sizing:border-box;font:inherit;background:#fffdf8;border:1px solid #cfc5b3;border-radius:3px;padding:12px;color:#27271e;min-width:0}
+.mita-review-form .review-wide{grid-column:1/-1}
+.mita-review-form .review-consent{display:flex;align-items:flex-start;gap:8px;font-size:.86rem;font-weight:400}
+.mita-review-form .review-consent input{display:inline-block;width:auto;flex:none;margin-top:5px}
+.review-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.review-toolbar h3{margin-right:auto}
+.review-toolbar label{min-width:130px}
+.admin-review-row{border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}
+.admin-review-row blockquote{white-space:pre-wrap;margin:8px 0 16px}
+.review-actions{display:flex;gap:8px;flex-wrap:wrap}
+.review-status-pill{display:inline-block;background:#e7e1d1;padding:4px 9px;border-radius:4px;font-size:.8rem;margin-left:8px}
+.review-status-pill.is-published{background:#dce8d6;color:#36552e}
+.mita-review-error{color:#942e24!important}
+#more-reviews[hidden]{display:none!important}
+@media(max-width:700px){.mita-review-grid,.mita-review-form{grid-template-columns:1fr}.quick-info.mita-feature-strip{padding:23px 8px;gap:4px;margin:16px auto}.quick-info.mita-feature-strip b{margin-bottom:14px}.quick-info.mita-feature-strip div{padding:0 2px;line-height:1.45}.quick-info.mita-feature-strip br{display:none}}
